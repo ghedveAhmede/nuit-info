@@ -1,0 +1,489 @@
+/* Nuit de l'Info — feuille de style
+   Mise en page : une seule colonne de 68rem, ciel de nuit en fond,
+   la frise de la nuit (16h30 → 8h00) comme fil conducteur. */
+
+:root {
+    --ciel: #0c0f2a;        /* fond : bleu nuit */
+    --ciel-2: #151a40;      /* surfaces */
+    --trait: #2a3170;       /* bordures */
+    --texte: #e7e9fb;       /* texte principal */
+    --texte-doux: #a5abd6;  /* texte secondaire */
+    --lune: #f2c66d;        /* accent : lumière de lune */
+    --aube: #ff8f6b;        /* fin de la nuit */
+    --ok: #7ad9a8;
+    --erreur: #ff8a8a;
+
+    --police-titre: "Unbounded", "Segoe UI", system-ui, sans-serif;
+    --police-texte: "Inter", "Segoe UI", system-ui, sans-serif;
+    --police-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+
+    color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background: var(--ciel);
+    color: var(--texte);
+    font-family: var(--police-texte);
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.conteneur {
+    max-width: 68rem;
+    margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+h1, h2, h3 {
+    font-family: var(--police-titre);
+    line-height: 1.2;
+    text-wrap: balance;
+    margin: 0;
+}
+
+a { color: var(--lune); }
+
+:focus-visible {
+    outline: 2px solid var(--lune);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* ---------- En-tête ---------- */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--ciel);
+}
+
+.entete {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 5;
+    background: color-mix(in srgb, var(--ciel) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--trait);
+}
+
+.entete .conteneur {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.8rem;
+}
+
+.logo {
+    font-family: var(--police-titre);
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--texte);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.logo-lune {
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    background: var(--lune);
+    box-shadow: inset -0.35rem -0.1rem 0 0 var(--ciel), 0 0 14px color-mix(in srgb, var(--lune) 45%, transparent);
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.2rem;
+}
+
+nav a {
+    color: var(--texte-doux);
+    text-decoration: none;
+    font-size: 0.92rem;
+}
+
+nav a:hover { color: var(--texte); }
+
+/* ---------- Héros ---------- */
+
+.heros {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--trait);
+    background:
+        radial-gradient(1px 1px at 12% 22%, #fff 99%, transparent),
+        radial-gradient(1px 1px at 28% 68%, #fff 99%, transparent),
+        radial-gradient(1.5px 1.5px at 44% 18%, #fff 99%, transparent),
+        radial-gradient(1px 1px at 61% 42%, #fff 99%, transparent),
+        radial-gradient(1px 1px at 73% 12%, #fff 99%, transparent),
+        radial-gradient(1.5px 1.5px at 86% 58%, #fff 99%, transparent),
+        radial-gradient(1px 1px at 93% 28%, #fff 99%, transparent),
+        radial-gradient(1px 1px at 6% 80%, #fff 99%, transparent),
+        radial-gradient(1px 1px at 52% 84%, #fff 99%, transparent),
+        linear-gradient(180deg, var(--ciel) 0%, var(--ciel-2) 100%);
+}
+
+.heros .conteneur {
+    padding-block: 4.5rem 3.5rem;
+    display: grid;
+    gap: 1.5rem;
+}
+
+.surtitre {
+    font-family: var(--police-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--lune);
+    margin: 0;
+}
+
+.heros h1 {
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+    font-weight: 700;
+    max-width: 16ch;
+}
+
+.heros h1 em {
+    font-style: normal;
+    color: var(--lune);
+}
+
+.heros p.intro {
+    max-width: 58ch;
+    color: var(--texte-doux);
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.bouton {
+    display: inline-block;
+    font: 600 1rem var(--police-texte);
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--lune);
+    background: var(--lune);
+    color: var(--ciel);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.bouton:hover { filter: brightness(1.08); }
+.bouton:disabled { opacity: 0.6; cursor: wait; }
+
+.bouton.secondaire {
+    background: transparent;
+    color: var(--lune);
+}
+
+/* Barre de la nuit : 16h30 → 8h00 */
+.barre-nuit {
+    margin-top: 1rem;
+    max-width: 40rem;
+    display: grid;
+    gap: 0.5rem;
+}
+
+.barre-nuit .piste {
+    height: 0.5rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--trait), var(--trait));
+    overflow: hidden;
+}
+
+.barre-nuit .rempli {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--lune), var(--aube));
+    border-radius: inherit;
+    transition: width 0.6s ease;
+}
+
+.barre-nuit .reperes {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--police-mono);
+    font-size: 0.8rem;
+    color: var(--texte-doux);
+    font-variant-numeric: tabular-nums;
+}
+
+#etat-nuit {
+    font-size: 0.95rem;
+    color: var(--texte);
+    margin: 0;
+}
+
+/* ---------- Sections ---------- */
+
+section.bloc .conteneur {
+    padding-block: 4rem;
+    display: grid;
+    gap: 2rem;
+}
+
+section.bloc + section.bloc { border-top: 1px solid var(--trait); }
+
+.titre-section {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.titre-section h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+
+.titre-section p {
+    color: var(--texte-doux);
+    max-width: 60ch;
+    margin: 0;
+}
+
+/* Le défi : trois faits */
+.faits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.5rem;
+}
+
+.fait {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+    padding-top: 1rem;
+    border-top: 2px solid var(--lune);
+}
+
+.fait h3 { font-size: 1.1rem; }
+.fait p { margin: 0; color: var(--texte-doux); }
+
+/* Programme : frise */
+.frise {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+}
+
+.frise li {
+    display: grid;
+    grid-template-columns: 4.5rem 1rem 1fr;
+    gap: 1rem;
+    align-items: start;
+}
+
+.frise .heure {
+    font-family: var(--police-mono);
+    font-size: 0.95rem;
+    color: var(--lune);
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.1rem;
+}
+
+.frise .point {
+    position: relative;
+    height: 100%;
+    min-height: 4.5rem;
+}
+
+.frise .point::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0.45rem;
+    width: 0.7rem;
+    height: 0.7rem;
+    margin-left: -0.35rem;
+    border-radius: 50%;
+    background: var(--ciel);
+    border: 2px solid var(--lune);
+}
+
+.frise .point::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 1.3rem;
+    bottom: 0;
+    width: 2px;
+    margin-left: -1px;
+    background: var(--trait);
+}
+
+.frise li:last-child .point::after { display: none; }
+.frise li.passe .point::before { background: var(--lune); }
+.frise li.maintenant .point::before {
+    background: var(--aube);
+    border-color: var(--aube);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--aube) 25%, transparent);
+}
+
+.frise .detail { padding-bottom: 1.5rem; min-width: 0; }
+.frise .detail h3 { font-size: 1rem; font-family: var(--police-texte); font-weight: 600; }
+.frise .detail p { margin: 0.2rem 0 0; color: var(--texte-doux); }
+
+/* Projets */
+.cartes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.25rem;
+}
+
+.carte {
+    background: var(--ciel-2);
+    border: 1px solid var(--trait);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+}
+
+.carte h3 { font-size: 1.1rem; }
+.carte p { margin: 0; color: var(--texte-doux); }
+
+.etiquettes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.etiquettes li {
+    font-family: var(--police-mono);
+    font-size: 0.75rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--trait);
+    color: var(--texte-doux);
+}
+
+/* Équipe */
+.tableau {
+    overflow-x: auto;
+    border: 1px solid var(--trait);
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 32rem;
+}
+
+th, td {
+    text-align: left;
+    padding: 0.85rem 1.1rem;
+    border-bottom: 1px solid var(--trait);
+}
+
+th {
+    font-family: var(--police-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lune);
+    background: var(--ciel-2);
+}
+
+tbody tr:last-child td { border-bottom: none; }
+td:first-child { font-weight: 600; }
+
+/* Contact */
+.contact-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 2rem;
+    align-items: start;
+}
+
+form {
+    display: grid;
+    gap: 1rem;
+    background: var(--ciel-2);
+    border: 1px solid var(--trait);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.champ { display: grid; gap: 0.35rem; }
+
+label { font-weight: 600; font-size: 0.92rem; }
+
+input, textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--texte);
+    background: var(--ciel);
+    border: 1px solid var(--trait);
+    border-radius: 8px;
+    padding: 0.7rem 0.8rem;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--lune);
+}
+
+textarea { resize: vertical; }
+
+#message-confirmation { margin: 0; font-weight: 600; min-height: 1.6em; }
+#message-confirmation.ok { color: var(--ok); }
+#message-confirmation.erreur { color: var(--erreur); }
+
+.aside-contact { display: grid; gap: 0.8rem; color: var(--texte-doux); }
+.aside-contact p { margin: 0; }
+
+/* Messages reçus (visible seulement pour le propriétaire du lien) */
+.boite { display: grid; gap: 1rem; }
+.boite ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem; }
+.boite li {
+    background: var(--ciel-2);
+    border: 1px solid var(--trait);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    display: grid;
+    gap: 0.3rem;
+    min-width: 0;
+}
+.boite .qui { font-weight: 600; overflow-wrap: anywhere; }
+.boite .quand { font-family: var(--police-mono); font-size: 0.8rem; color: var(--texte-doux); }
+.boite .texte { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---------- Pied de page ---------- */
+
+footer {
+    border-top: 1px solid var(--trait);
+    color: var(--texte-doux);
+    font-size: 0.9rem;
+}
+
+footer .conteneur { padding-block: 2rem; }
+footer p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .barre-nuit .rempli { transition: none; }
+}

@@ -1,0 +1,6 @@
+# Safety net when the project root itself is served by Apache:
+# only the public/ folder must be reachable from the browser.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

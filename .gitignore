@@ -1,0 +1,18 @@
+# Local configuration and secrets
+.env
+.env.local
+
+# Runtime files
+storage/logs/*.log
+storage/exports/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Dependencies (none today, kept for future use)
+vendor/
+node_modules/
